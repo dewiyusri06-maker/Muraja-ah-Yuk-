@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Menu Utama - Muraja'ah Yuk! (TPA Imam Syafi'i Bunyu)</title>
+<style>
+  :root {
+    --sky-top: #4cc9f0;
+    --sky-mid: #90e0ef;
+    --sun-yellow: #ffd166;
+    --grass-green: #06d6a0;
+    --grass-dark: #05b384;
+    --coral-pink: #ff6b6b;
+    --orange-bright: #ff9f1c;
+    --purple-fun: #8338ec;
+    --blue-btn: #3a86ff;
+    --blue-btn-dark: #2563eb;
+    --text-dark: #1e293b;
+    --text-muted: #475569;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(180deg, #64dfdf 0%, #caf0f8 55%, #d8f3dc 100%);
+    min-height: 100vh;
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Scenery Background Illustrations (Buildings, Trees, Flowers, Toy Car) */
+  .scenery-layer {
+    position: fixed;
+    bottom: 48px;
+    left: 0;
+    width: 100%;
+    height: 210px;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .sun-decor {
+    position: fixed;
+    top: 88px;
+    right: 24px;
+    width: 75px;
+    height: 75px;
+    pointer-events: none;
+    z-index: 0;
+    animation: spinSlow 28s linear infinite;
+  }
+
+  @keyframes spinSlow {
+    100% { transform: rotate(360deg); }
+  }
+
+  .car-anim {
+    animation: driveAcross 18s linear infinite;
+  }
+
+  @keyframes driveAcross {
+    0% { transform: translateX(-180px); }
+    100% { transform: translateX(110vw); }
+  }
+
+  header {
+    background: linear-gradient(90deg, #ff9f1c 0%, #ffbf69 45%, #ff6b6b 100%);
+    padding: 18px 20px;
+    text-align: center;
+    border-bottom: 5px solid #ffffff;
+    box-shadow: 0 5px 18px rgba(255, 107, 107, 0.28);
+    position: relative;
+    z-index: 5;
+  }
+
+  .header-wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  header h1 {
+    font-size: 2.1rem;
+    color: #ffffff;
+    text-shadow: 2px 3px 0px #c94a1a;
+    letter-spacing: 0.6px;
+  }
+
+  .header-sub {
+    color: #fff8eb;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-top: 2px;
+  }
+
+  main {
+    flex: 1;
+    max-width: 920px;
+    width: 100%;
+    margin: 24px auto 120px auto;
+    padding: 0 16px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .portal-card {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 30px;
+    padding: 28px 22px;
+    border: 4px solid #3a86ff;
+    box-shadow: 0 14px 32px rgba(58, 134, 255, 0.18);
+    text-align: center;
+  }
+
+  .portal-card h2 {
+    font-size: 1.65rem;
+    color: #1d4ed8;
+    margin-bottom: 8px;
+  }
+
+  .portal-desc {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 660px;
+    margin: 0 auto 24px auto;
+    line-height: 1.5;
+  }
+
+  .levels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+
+  .level-link {
+    text-decoration: none;
+    color: inherit;
+    border-radius: 24px;
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    position: relative;
+    touch-action: manipulation;
+  }
+
+  .level-link:hover {
+    transform: translateY(-5px);
+  }
+
+  .level-link:active {
+    transform: translateY(1px);
+  }
+
+  .lvl-1 {
+    background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+    border: 3px solid #f59e0b;
+    box-shadow: 0 6px 0 #f59e0b;
+  }
+
+  .lvl-2 {
+    background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+    border: 3px solid #3a86ff;
+    box-shadow: 0 6px 0 #3a86ff;
+  }
+
+  .lvl-3 {
+    background: linear-gradient(180deg, #f3e8ff 0%, #e9d5ff 100%);
+    border: 3px solid #8338ec;
+    box-shadow: 0 6px 0 #8338ec;
+  }
+
+  .lvl-4 {
+    background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+    border: 3px solid #059669;
+    box-shadow: 0 6px 0 #059669;
+  }
+
+  .lvl-badge {
+    font-size: 0.85rem;
+    font-weight: 900;
+    padding: 5px 14px;
+    border-radius: 999px;
+    color: #ffffff;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .lvl-1 .lvl-badge { background: #d97706; }
+  .lvl-2 .lvl-badge { background: #2563eb; }
+  .lvl-3 .lvl-badge { background: #7e22ce; }
+  .lvl-4 .lvl-badge { background: #059669; }
+
+  .level-link h3 {
+    font-size: 1.28rem;
+    color: #0f172a;
+    margin-bottom: 6px;
+  }
+
+  .level-link p {
+    font-size: 0.92rem;
+    color: #475569;
+    line-height: 1.45;
+    margin-bottom: 14px;
+    flex: 1;
+  }
+
+  .play-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    font-weight: 800;
+    font-size: 0.9rem;
+    padding: 8px 18px;
+    border-radius: 999px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .lvl-1 .play-pill { color: #b45309; }
+  .lvl-2 .play-pill { color: #1d4ed8; }
+  .lvl-3 .play-pill { color: #6b21a8; }
+  .lvl-4 .play-pill { color: #047857; }
+
+  .note-box {
+    margin-top: 24px;
+    background: #f8fafc;
+    border: 2px dashed #94a3b8;
+    border-radius: 18px;
+    padding: 14px 16px;
+    font-size: 0.88rem;
+    color: #475569;
+    line-height: 1.5;
+  }
+
+  footer {
+    background: linear-gradient(90deg, #06d6a0 0%, #3a86ff 50%, #8338ec 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 14px 16px;
+    font-weight: 800;
+    font-size: 1.02rem;
+    letter-spacing: 0.6px;
+    border-top: 4px solid #ffffff;
+    position: relative;
+    z-index: 5;
+    margin-top: auto;
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.65rem; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Bright Sun Illustration -->
+  <svg class="sun-decor" viewBox="0 0 100 100" fill="none">
+    <circle cx="50" cy="50" r="24" fill="#ffd166" stroke="#ff9f1c" stroke-width="4"/>
+    <g stroke="#ff9f1c" stroke-width="5" stroke-linecap="round">
+      <line x1="50" y1="8" x2="50" y2="18"/>
+      <line x1="50" y1="82" x2="50" y2="92"/>
+      <line x1="8" y1="50" x2="18" y2="50"/>
+      <line x1="82" y1="50" x2="92" y2="50"/>
+      <line x1="20" y1="20" x2="27" y2="27"/>
+      <line x1="73" y1="73" x2="80" y2="80"/>
+      <line x1="80" y1="20" x2="73" y2="27"/>
+      <line x1="27" y1="73" x2="20" y2="80"/>
+    </g>
+  </svg>
+
+  <!-- Cheerful City, Buildings, Trees, Flowers & Toy Car Scenery -->
+  <div class="scenery-layer">
+    <svg width="100%" height="210" viewBox="0 0 1200 210" preserveAspectRatio="xMidYMax slice" fill="none">
+      <!-- Colorful Buildings Left -->
+      <rect x="30" y="65" width="75" height="125" rx="8" fill="#ff9f1c"/>
+      <rect x="44" y="80" width="18" height="18" rx="3" fill="#fff3b0"/>
+      <rect x="72" y="80" width="18" height="18" rx="3" fill="#fff3b0"/>
+      <rect x="44" y="110" width="18" height="18" rx="3" fill="#fff3b0"/>
+      <rect x="72" y="110" width="18" height="18" rx="3" fill="#fff3b0"/>
+      <rect x="56" y="150" width="22" height="40" rx="4" fill="#e63946"/>
+
+      <rect x="115" y="40" width="85" height="150" rx="10" fill="#3a86ff"/>
+      <polygon points="115,40 157,12 200,40" fill="#ff6b6b"/>
+      <rect x="130" y="58" width="20" height="20" rx="4" fill="#caf0f8"/>
+      <rect x="164" y="58" width="20" height="20" rx="4" fill="#caf0f8"/>
+      <rect x="130" y="92" width="20" height="20" rx="4" fill="#caf0f8"/>
+      <rect x="164" y="92" width="20" height="20" rx="4" fill="#caf0f8"/>
+      <rect x="130" y="126" width="20" height="20" rx="4" fill="#caf0f8"/>
+      <rect x="164" y="126" width="20" height="20" rx="4" fill="#caf0f8"/>
+
+      <!-- Colorful Buildings Right -->
+      <rect x="985" y="50" width="82" height="140" rx="10" fill="#8338ec"/>
+      <rect x="1000" y="68" width="18" height="18" rx="4" fill="#ffd166"/>
+      <rect x="1032" y="68" width="18" height="18" rx="4" fill="#ffd166"/>
+      <rect x="1000" y="102" width="18" height="18" rx="4" fill="#ffd166"/>
+      <rect x="1032" y="102" width="18" height="18" rx="4" fill="#ffd166"/>
+      <rect x="1000" y="136" width="18" height="18" rx="4" fill="#ffd166"/>
+      <rect x="1032" y="136" width="18" height="18" rx="4" fill="#ffd166"/>
+
+      <rect x="1080" y="75" width="75" height="115" rx="8" fill="#ff6b6b"/>
+      <rect x="1095" y="92" width="16" height="16" rx="3" fill="#ffffff"/>
+      <rect x="1124" y="92" width="16" height="16" rx="3" fill="#ffffff"/>
+      <rect x="1095" y="120" width="16" height="16" rx="3" fill="#ffffff"/>
+      <rect x="1124" y="120" width="16" height="16" rx="3" fill="#ffffff"/>
+
+      <!-- Trees -->
+      <g transform="translate(230, 85)">
+        <rect x="24" y="60" width="14" height="45" rx="4" fill="#b5651d"/>
+        <circle cx="31" cy="42" r="30" fill="#06d6a0"/>
+        <circle cx="14" cy="52" r="20" fill="#38b000"/>
+        <circle cx="48" cy="52" r="20" fill="#38b000"/>
+      </g>
+
+      <g transform="translate(895, 85)">
+        <rect x="24" y="60" width="14" height="45" rx="4" fill="#b5651d"/>
+        <circle cx="31" cy="42" r="30" fill="#38b000"/>
+        <circle cx="14" cy="52" r="20" fill="#70e000"/>
+        <circle cx="48" cy="52" r="20" fill="#70e000"/>
+      </g>
+
+      <!-- Green Hill / Road Base -->
+      <rect x="0" y="175" width="1200" height="35" fill="#06d6a0"/>
+      <rect x="0" y="182" width="1200" height="22" fill="#475569"/>
+      <line x1="0" y1="193" x2="1200" y2="193" stroke="#ffd166" stroke-width="3" stroke-dasharray="18 14"/>
+
+      <!-- Cute Flowers along the grass -->
+      <g transform="translate(330, 162)">
+        <line x1="12" y1="12" x2="12" y2="25" stroke="#15803d" stroke-width="3"/>
+        <circle cx="12" cy="6" r="5" fill="#ff6b6b"/>
+        <circle cx="18" cy="11" r="5" fill="#ff6b6b"/>
+        <circle cx="6" cy="11" r="5" fill="#ff6b6b"/>
+        <circle cx="12" cy="16" r="5" fill="#ff6b6b"/>
+        <circle cx="12" cy="11" r="4" fill="#ffd166"/>
+      </g>
+
+      <g transform="translate(830, 162)">
+        <line x1="12" y1="12" x2="12" y2="25" stroke="#15803d" stroke-width="3"/>
+        <circle cx="12" cy="6" r="5" fill="#ff9f1c"/>
+        <circle cx="18" cy="11" r="5" fill="#ff9f1c"/>
+        <circle cx="6" cy="11" r="5" fill="#ff9f1c"/>
+        <circle cx="12" cy="16" r="5" fill="#ff9f1c"/>
+        <circle cx="12" cy="11" r="4" fill="#ffffff"/>
+      </g>
+
+      <!-- Cute Animated Toy Car on the Road -->
+      <g class="car-anim" transform="translate(0, 142)">
+        <path d="M24 24 L38 6 L78 6 L92 24 Z" fill="#ffd166" stroke="#f59e0b" stroke-width="2"/>
+        <rect x="42" y="10" width="14" height="12" rx="3" fill="#e0f2fe"/>
+        <rect x="60" y="10" width="14" height="12" rx="3" fill="#e0f2fe"/>
+        <rect x="8" y="22" width="100" height="20" rx="10" fill="#ff6b6b" stroke="#dc2626" stroke-width="2"/>
+        <circle cx="30" cy="43" r="10" fill="#1e293b"/>
+        <circle cx="30" cy="43" r="4" fill="#ffd166"/>
+        <circle cx="86" cy="43" r="10" fill="#1e293b"/>
+        <circle cx="86" cy="43" r="4" fill="#ffd166"/>
+      </g>
+    </svg>
+  </div>
+
+  <header>
+    <div class="header-wrap">
+      <!-- Toy Car Badge Icon -->
+      <svg width="46" height="38" viewBox="0 0 90 65" fill="none">
+        <path d="M20 32 L32 14 L58 14 L70 32 Z" fill="#fff3b0" stroke="#ffffff" stroke-width="3"/>
+        <rect x="8" y="30" width="74" height="18" rx="9" fill="#3a86ff" stroke="#ffffff" stroke-width="3"/>
+        <circle cx="26" cy="49" r="9" fill="#1e293b" stroke="#ffffff" stroke-width="2"/>
+        <circle cx="64" cy="49" r="9" fill="#1e293b" stroke="#ffffff" stroke-width="2"/>
+      </svg>
+      <div>
+        <h1>Muraja'ah Yuk!</h1>
+        <div class="header-sub">Portal Menu Utama — Pilih Level Hafalanmu</div>
+      </div>
+      <!-- Flower Badge Icon -->
+      <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="16" r="10" fill="#ffd166"/>
+        <circle cx="46" cy="27" r="10" fill="#ffafcc"/>
+        <circle cx="41" cy="44" r="10" fill="#ffd166"/>
+        <circle cx="23" cy="44" r="10" fill="#ffafcc"/>
+        <circle cx="18" cy="27" r="10" fill="#ffd166"/>
+        <circle cx="32" cy="31" r="9" fill="#ffffff"/>
+      </svg>
+    </div>
+  </header>
+
+  <main>
+    <section class="portal-card">
+      <h2>Assalamu'alaikum Santriwan & Santriwati! 🌟</h2>
+      <p class="portal-desc">Selamat datang di Portal Game <b>Muraja'ah Yuk!</b> Pilih salah satu level hafalan di bawah ini untuk mulai bermain tebak lanjutan kata, ayat, dan nama surah:</p>
+
+      <div class="levels-grid">
+        <!-- LEVEL 1 -->
+        <a href="murajaah-yuk-al-ghasyiyah-an-nas-v2.html" class="level-link lvl-1">
+          <span class="lvl-badge">⭐ LEVEL 1</span>
+          <h3>Juz 30 (Bagian Bawah)</h3>
+          <p>Surah Al-Ghasyiyah sampai Surah An-Nas (20 Soal)</p>
+          <span class="play-pill">▶️ Mulai Level 1</span>
+        </a>
+
+        <!-- LEVEL 2 -->
+        <a href="murajaah-yuk-level-2-an-naba-al-ala.html" class="level-link lvl-2">
+          <span class="lvl-badge">🌟 LEVEL 2</span>
+          <h3>Juz 30 (Bagian Atas)</h3>
+          <p>Surah An-Naba' sampai Surah Al-A'la (20 Soal)</p>
+          <span class="play-pill">▶️ Mulai Level 2</span>
+        </a>
+
+        <!-- LEVEL 3 -->
+        <a href="murajaah-yuk-level-3-juz-29.html" class="level-link lvl-3">
+          <span class="lvl-badge">🏅 LEVEL 3</span>
+          <h3>Juz 29 (Tabarak)</h3>
+          <p>Surah Al-Mulk sampai Surah Al-Mursalat (20 Soal)</p>
+          <span class="play-pill">▶️ Mulai Level 3</span>
+        </a>
+
+        <!-- LEVEL 4 -->
+        <a href="murajaah-yuk-level-4-juz-1.html" class="level-link lvl-4">
+          <span class="lvl-badge">🏆 LEVEL 4</span>
+          <h3>Juz 1 (Alif Lam Mim)</h3>
+          <p>Surah Al-Fatihah & Surah Al-Baqarah ayat 1–141 (20 Soal)</p>
+          <span class="play-pill">▶️ Mulai Level 4</span>
+        </a>
+      </div>
+
+      <div class="note-box">
+        
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    TPA IMAM SYAFI'I BUNYU
+  </footer>
+
+</body>
+</html>

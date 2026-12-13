@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muraja'ah Yuk! - Level 3: Juz 29 (TPA Imam Syafi'i Bunyu)</title>
+<style>
+  :root {
+    --sky-top: #4cc9f0;
+    --sky-mid: #90e0ef;
+    --sun-yellow: #ffd166;
+    --grass-green: #06d6a0;
+    --grass-dark: #05b384;
+    --coral-pink: #ff6b6b;
+    --orange-bright: #ff9f1c;
+    --purple-fun: #8338ec;
+    --blue-btn: #3a86ff;
+    --blue-btn-dark: #2563eb;
+    --card-white: #ffffff;
+    --text-dark: #1e293b;
+    --text-muted: #475569;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(180deg, #64dfdf 0%, #caf0f8 55%, #d8f3dc 100%);
+    min-height: 100vh;
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Scenery Background Illustrations (Buildings, Trees, Flowers, Toy Car) */
+  .scenery-layer {
+    position: fixed;
+    bottom: 48px;
+    left: 0;
+    width: 100%;
+    height: 210px;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .sun-decor {
+    position: fixed;
+    top: 88px;
+    right: 24px;
+    width: 75px;
+    height: 75px;
+    pointer-events: none;
+    z-index: 0;
+    animation: spinSlow 28s linear infinite;
+  }
+
+  @keyframes spinSlow {
+    100% { transform: rotate(360deg); }
+  }
+
+  .car-anim {
+    animation: driveAcross 18s linear infinite;
+  }
+
+  @keyframes driveAcross {
+    0% { transform: translateX(-180px); }
+    100% { transform: translateX(110vw); }
+  }
+
+  header {
+    background: linear-gradient(90deg, #ff9f1c 0%, #ffbf69 45%, #ff6b6b 100%);
+    padding: 16px 20px;
+    text-align: center;
+    border-bottom: 5px solid #ffffff;
+    box-shadow: 0 5px 18px rgba(255, 107, 107, 0.28);
+    position: relative;
+    z-index: 5;
+  }
+
+  .header-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  header h1 {
+    font-size: 2rem;
+    color: #ffffff;
+    text-shadow: 2px 3px 0px #c94a1a;
+    letter-spacing: 0.6px;
+  }
+
+  .header-sub {
+    color: #fff8eb;
+    font-weight: 700;
+    font-size: 0.98rem;
+    margin-top: 2px;
+  }
+
+  main {
+    flex: 1;
+    max-width: 860px;
+    width: 100%;
+    margin: 20px auto 110px auto;
+    padding: 0 16px;
+    position: relative;
+    z-index: 10;
+  }
+
+  /* Top Control Bar */
+  .top-bar {
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 22px;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border: 3px solid #ffd166;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    margin-bottom: 18px;
+  }
+
+  .badges {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .badge {
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 2px solid #7dd3fc;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.92rem;
+  }
+
+  .badge.score {
+    background: #fef3c7;
+    color: #b45309;
+    border-color: #fcd34d;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 15px;
+    padding: 10px 18px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.14s, box-shadow 0.14s;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    touch-action: manipulation;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-blue {
+    background: var(--blue-btn);
+    color: #ffffff;
+    box-shadow: 0 4px 0 var(--blue-btn-dark);
+  }
+
+  .btn-orange {
+    background: var(--orange-bright);
+    color: #ffffff;
+    box-shadow: 0 4px 0 #d97706;
+  }
+
+  .btn-green {
+    background: var(--grass-green);
+    color: #064e3b;
+    box-shadow: 0 4px 0 var(--grass-dark);
+  }
+
+  /* Start Screen */
+  .start-card {
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 28px;
+    padding: 28px 22px;
+    text-align: center;
+    border: 4px solid #3a86ff;
+    box-shadow: 0 12px 28px rgba(58, 134, 255, 0.16);
+  }
+
+  .level-pill {
+    display: inline-block;
+    background: #f3e8ff;
+    color: #7e22ce;
+    border: 2px solid #d8b4fe;
+    font-weight: 800;
+    font-size: 0.9rem;
+    padding: 5px 16px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .start-card h2 {
+    font-size: 1.65rem;
+    color: #1d4ed8;
+    margin-bottom: 8px;
+  }
+
+  .start-card p {
+    color: var(--text-muted);
+    font-size: 1.02rem;
+    max-width: 620px;
+    margin: 0 auto 22px auto;
+    line-height: 1.5;
+  }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .mode-btn {
+    width: 100%;
+    font-family: inherit;
+    background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+    border: 3px solid #f59e0b;
+    border-radius: 22px;
+    padding: 20px 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 6px 0 #f59e0b;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    touch-action: manipulation;
+  }
+
+  .mode-btn.random-mode {
+    background: linear-gradient(180deg, #f3e8ff 0%, #e9d5ff 100%);
+    border-color: #8338ec;
+    box-shadow: 0 6px 0 #8338ec;
+  }
+
+  .mode-btn:hover {
+    transform: translateY(-4px);
+  }
+
+  .mode-btn:active {
+    transform: translateY(1px);
+  }
+
+  .mode-btn h3 {
+    font-size: 1.25rem;
+    margin: 10px 0 6px 0;
+    color: #1e293b;
+  }
+
+  .mode-btn p {
+    font-size: 0.9rem;
+    margin-bottom: 0;
+    color: #475569;
+  }
+
+  .mode-cta {
+    margin-top: 12px;
+    background: #f59e0b;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.88rem;
+    padding: 6px 16px;
+    border-radius: 999px;
+  }
+
+  .mode-btn.random-mode .mode-cta {
+    background: #8338ec;
+  }
+
+  /* Quiz Screen */
+  .quiz-card {
+    display: none;
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 28px;
+    padding: 24px 22px;
+    border: 4px solid #06d6a0;
+    box-shadow: 0 12px 30px rgba(6, 214, 160, 0.18);
+  }
+
+  .progress-container {
+    width: 100%;
+    height: 14px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    border: 2px solid #cbd5e1;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 5%;
+    background: linear-gradient(90deg, #ff9f1c, #ff6b6b, #8338ec);
+    transition: width 0.35s ease;
+  }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .q-tag {
+    background: #ede9fe;
+    color: #6d28d9;
+    font-weight: 800;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+  }
+
+  .q-surah-hint {
+    background: #dcfce7;
+    color: #15803d;
+    font-weight: 800;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+  }
+
+  .question-prompt-box {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border: 3px solid #7dd3fc;
+    border-radius: 22px;
+    padding: 20px 18px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .q-instruction {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #0369a1;
+    margin-bottom: 10px;
+  }
+
+  .q-arabic {
+    font-size: 2.05rem;
+    font-weight: 700;
+    direction: rtl;
+    color: #0f172a;
+    line-height: 1.75;
+    font-family: 'Traditional Arabic', 'Amiri', 'Scheherazade New', serif;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 640px) {
+    .options-grid {
+      grid-template-columns: 1fr;
+    }
+    .q-arabic {
+      font-size: 1.65rem;
+    }
+    header h1 {
+      font-size: 1.6rem;
+    }
+  }
+
+  .option-btn {
+    background: #ffffff;
+    border: 3px solid #cbd5e1;
+    border-radius: 18px;
+    padding: 15px 16px;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    box-shadow: 0 5px 0 #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: right;
+    touch-action: manipulation;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: #3a86ff;
+    background: #eff6ff;
+  }
+
+  .option-letter {
+    background: #3a86ff;
+    color: #ffffff;
+    font-weight: 800;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.95rem;
+  }
+
+  .option-text {
+    flex: 1;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  .option-text.ar-opt {
+    direction: rtl;
+    font-family: 'Traditional Arabic', 'Amiri', serif;
+    font-size: 1.75rem;
+  }
+
+  .option-text.id-opt {
+    direction: ltr;
+    text-align: left;
+    font-size: 1.12rem;
+  }
+
+  .option-btn.correct {
+    background: #dcfce7;
+    border-color: #22c55e;
+    box-shadow: 0 5px 0 #16a34a;
+  }
+
+  .option-btn.correct .option-letter {
+    background: #16a34a;
+  }
+
+  .option-btn.wrong {
+    background: #fee2e2;
+    border-color: #ef4444;
+    box-shadow: 0 5px 0 #dc2626;
+    animation: shake 0.35s;
+  }
+
+  .option-btn.wrong .option-letter {
+    background: #dc2626;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-4px); }
+  }
+
+  .feedback-bar {
+    display: none;
+    margin-top: 18px;
+    padding: 14px 18px;
+    border-radius: 18px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-weight: 700;
+  }
+
+  .feedback-bar.success {
+    background: #dcfce7;
+    border: 2px solid #4ade80;
+    color: #166534;
+  }
+
+  .feedback-bar.error {
+    background: #fef3c7;
+    border: 2px solid #fbbf24;
+    color: #92400e;
+  }
+
+  /* Result Screen */
+  .result-card {
+    display: none;
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 28px;
+    padding: 30px 22px;
+    text-align: center;
+    border: 4px solid #ff9f1c;
+    box-shadow: 0 12px 30px rgba(255, 159, 18, 0.22);
+  }
+
+  .result-card h2 {
+    font-size: 1.8rem;
+    color: #d97706;
+    margin: 12px 0 8px 0;
+  }
+
+  .score-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffd166, #ff9f1c);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 16px auto;
+    border: 5px solid #ffffff;
+    box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+  }
+
+  .score-circle span {
+    font-size: 2.2rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .score-circle small {
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  footer {
+    background: linear-gradient(90deg, #06d6a0 0%, #3a86ff 50%, #8338ec 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 14px 16px;
+    font-weight: 800;
+    font-size: 1.02rem;
+    letter-spacing: 0.6px;
+    border-top: 4px solid #ffffff;
+    position: relative;
+    z-index: 5;
+    margin-top: auto;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Bright Sun Illustration -->
+  <svg class="sun-decor" viewBox="0 0 100 100" fill="none">
+    <circle cx="50" cy="50" r="24" fill="#ffd166" stroke="#ff9f1c" stroke-width="4"/>
+    <g stroke="#ff9f1c" stroke-width="5" stroke-linecap="round">
+      <line x1="50" y1="8" x2="50" y2="18"/>
+      <line x1="50" y1="82" x2="50" y2="92"/>
+      <line x1="8" y1="50" x2="18" y2="50"/>
+      <line x1="82" y1="50" x2="92" y2="50"/>
+      <line x1="20" y1="20" x2="27" y2="27"/>
+      <line x1="73" y1="73" x2="80" y2="80"/>
+      <line x1="80" y1="20" x2="73" y2="27"/>
+      <line x1="27" y1="73" x2="20" y2="80"/>
+    </g>
+  </svg>
+
+  <!-- Cheerful City, Buildings, Trees, Flowers & Toy Car Scenery -->
+  <div class="scenery-layer">
+    <svg width="100%" height="210" viewBox="0 0 1200 210" preserveAspectRatio="xMidYMax slice" fill="none">
+      <!-- Colorful Buildings Left -->
+      <rect x="30" y="65" width="75" height="125" rx="8" fill="#ff9f1c"/>
+      <rect x="44" y="80" width="18" height="18" rx="3" fill="#fff3b0"/>
+      <rect x="72" y="80" width="18" height="18" rx="3" fill="#fff3b0"/>
+      <rect x="44" y="110" width="18" height="18" rx="3" fill="#fff3b0"/>
+      <rect x="72" y="110" width="18" height="18" rx="3" fill="#fff3b0"/>
+      <rect x="56" y="150" width="22" height="40" rx="4" fill="#e63946"/>
+
+      <rect x="115" y="40" width="85" height="150" rx="10" fill="#3a86ff"/>
+      <polygon points="115,40 157,12 200,40" fill="#ff6b6b"/>
+      <rect x="130" y="58" width="20" height="20" rx="4" fill="#caf0f8"/>
+      <rect x="164" y="58" width="20" height="20" rx="4" fill="#caf0f8"/>
+      <rect x="130" y="92" width="20" height="20" rx="4" fill="#caf0f8"/>
+      <rect x="164" y="92" width="20" height="20" rx="4" fill="#caf0f8"/>
+      <rect x="130" y="126" width="20" height="20" rx="4" fill="#caf0f8"/>
+      <rect x="164" y="126" width="20" height="20" rx="4" fill="#caf0f8"/>
+
+      <!-- Colorful Buildings Right -->
+      <rect x="985" y="50" width="82" height="140" rx="10" fill="#8338ec"/>
+      <rect x="1000" y="68" width="18" height="18" rx="4" fill="#ffd166"/>
+      <rect x="1032" y="68" width="18" height="18" rx="4" fill="#ffd166"/>
+      <rect x="1000" y="102" width="18" height="18" rx="4" fill="#ffd166"/>
+      <rect x="1032" y="102" width="18" height="18" rx="4" fill="#ffd166"/>
+      <rect x="1000" y="136" width="18" height="18" rx="4" fill="#ffd166"/>
+      <rect x="1032" y="136" width="18" height="18" rx="4" fill="#ffd166"/>
+
+      <rect x="1080" y="75" width="75" height="115" rx="8" fill="#ff6b6b"/>
+      <rect x="1095" y="92" width="16" height="16" rx="3" fill="#ffffff"/>
+      <rect x="1124" y="92" width="16" height="16" rx="3" fill="#ffffff"/>
+      <rect x="1095" y="120" width="16" height="16" rx="3" fill="#ffffff"/>
+      <rect x="1124" y="120" width="16" height="16" rx="3" fill="#ffffff"/>
+
+      <!-- Trees -->
+      <g transform="translate(230, 85)">
+        <rect x="24" y="60" width="14" height="45" rx="4" fill="#b5651d"/>
+        <circle cx="31" cy="42" r="30" fill="#06d6a0"/>
+        <circle cx="14" cy="52" r="20" fill="#38b000"/>
+        <circle cx="48" cy="52" r="20" fill="#38b000"/>
+      </g>
+
+      <g transform="translate(895, 85)">
+        <rect x="24" y="60" width="14" height="45" rx="4" fill="#b5651d"/>
+        <circle cx="31" cy="42" r="30" fill="#38b000"/>
+        <circle cx="14" cy="52" r="20" fill="#70e000"/>
+        <circle cx="48" cy="52" r="20" fill="#70e000"/>
+      </g>
+
+      <!-- Green Hill / Road Base -->
+      <rect x="0" y="175" width="1200" height="35" fill="#06d6a0"/>
+      <rect x="0" y="182" width="1200" height="22" fill="#475569"/>
+      <line x1="0" y1="193" x2="1200" y2="193" stroke="#ffd166" stroke-width="3" stroke-dasharray="18 14"/>
+
+      <!-- Cute Flowers along the grass -->
+      <g transform="translate(330, 162)">
+        <line x1="12" y1="12" x2="12" y2="25" stroke="#15803d" stroke-width="3"/>
+        <circle cx="12" cy="6" r="5" fill="#ff6b6b"/>
+        <circle cx="18" cy="11" r="5" fill="#ff6b6b"/>
+        <circle cx="6" cy="11" r="5" fill="#ff6b6b"/>
+        <circle cx="12" cy="16" r="5" fill="#ff6b6b"/>
+        <circle cx="12" cy="11" r="4" fill="#ffd166"/>
+      </g>
+
+      <g transform="translate(830, 162)">
+        <line x1="12" y1="12" x2="12" y2="25" stroke="#15803d" stroke-width="3"/>
+        <circle cx="12" cy="6" r="5" fill="#ff9f1c"/>
+        <circle cx="18" cy="11" r="5" fill="#ff9f1c"/>
+        <circle cx="6" cy="11" r="5" fill="#ff9f1c"/>
+        <circle cx="12" cy="16" r="5" fill="#ff9f1c"/>
+        <circle cx="12" cy="11" r="4" fill="#ffffff"/>
+      </g>
+
+      <!-- Cute Animated Toy Car on the Road -->
+      <g class="car-anim" transform="translate(0, 142)">
+        <path d="M24 24 L38 6 L78 6 L92 24 Z" fill="#ffd166" stroke="#f59e0b" stroke-width="2"/>
+        <rect x="42" y="10" width="14" height="12" rx="3" fill="#e0f2fe"/>
+        <rect x="60" y="10" width="14" height="12" rx="3" fill="#e0f2fe"/>
+        <rect x="8" y="22" width="100" height="20" rx="10" fill="#ff6b6b" stroke="#dc2626" stroke-width="2"/>
+        <circle cx="30" cy="43" r="10" fill="#1e293b"/>
+        <circle cx="30" cy="43" r="4" fill="#ffd166"/>
+        <circle cx="86" cy="43" r="10" fill="#1e293b"/>
+        <circle cx="86" cy="43" r="4" fill="#ffd166"/>
+      </g>
+    </svg>
+  </div>
+
+  <header>
+    <div class="header-wrap">
+      <!-- Toy Car Badge Icon -->
+      <svg width="46" height="38" viewBox="0 0 90 65" fill="none">
+        <path d="M20 32 L32 14 L58 14 L70 32 Z" fill="#fff3b0" stroke="#ffffff" stroke-width="3"/>
+        <rect x="8" y="30" width="74" height="18" rx="9" fill="#3a86ff" stroke="#ffffff" stroke-width="3"/>
+        <circle cx="26" cy="49" r="9" fill="#1e293b" stroke="#ffffff" stroke-width="2"/>
+        <circle cx="64" cy="49" r="9" fill="#1e293b" stroke="#ffffff" stroke-width="2"/>
+      </svg>
+      <div>
+        <h1>Muraja'ah Yuk!</h1>
+        <div class="header-sub">Level 3: Juz 29 — Al-Mulk s/d Al-Mursalat (20 Soal)</div>
+      </div>
+      <!-- Flower Badge Icon -->
+      <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="16" r="10" fill="#ffd166"/>
+        <circle cx="46" cy="27" r="10" fill="#ffafcc"/>
+        <circle cx="41" cy="44" r="10" fill="#ffd166"/>
+        <circle cx="23" cy="44" r="10" fill="#ffafcc"/>
+        <circle cx="18" cy="27" r="10" fill="#ffd166"/>
+        <circle cx="32" cy="31" r="9" fill="#ffffff"/>
+      </svg>
+    </div>
+  </header>
+
+  <main>
+    <div class="top-bar">
+      <div class="badges">
+        <div class="badge" id="progressBadge">📋 Soal: 0 / 20</div>
+        <div class="badge score">⭐ Skor: <span id="scoreText">0</span></div>
+      </div>
+      <div class="badges">
+        <button type="button" class="btn btn-orange" id="soundBtn">🔊 Suara: ON</button>
+        <button type="button" class="btn btn-blue" id="menuBtn" style="display:none;">🏠 Menu Awal</button>
+      </div>
+    </div>
+
+    <!-- START / MODE SELECTION SCREEN -->
+    <section class="start-card" id="startScreen">
+      <div class="level-pill">🏆 LEVEL 3 — JUZ 29 (TABARAK)</div>
+      <h2>Assalamu'alaikum Santriwan & Santriwati! 🌟</h2>
+      <p>Ayo muraja'ah hafalan <b>Juz 29 (Surah Al-Mulk sampai Surah Al-Mursalat)</b>! Tersedia <b>20 soal</b> seru tebak lanjutan kata, lanjutan ayat, dan nama surah. Ketuk salah satu tombol mode di bawah ini untuk mulai:</p>
+
+      <div class="mode-grid">
+        <button type="button" class="mode-btn" id="btnStartSeq">
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+            <rect x="10" y="10" width="44" height="44" rx="12" fill="#f59e0b"/>
+            <text x="32" y="39" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="bold">1-20</text>
+          </svg>
+          <h3>Mode Berurutan</h3>
+          <p>Soal berurutan mulai dari Surah Al-Mulk hingga Surah Al-Mursalat.</p>
+          <span class="mode-cta">▶️ Mulai Berurutan</span>
+        </button>
+
+        <button type="button" class="mode-btn random-mode" id="btnStartRand">
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+            <rect x="10" y="10" width="44" height="44" rx="12" fill="#8338ec"/>
+            <path d="M20 24 H30 L38 40 H46 M42 36 L46 40 L42 44 M20 40 H30 L38 24 H46 M42 20 L46 24 L42 28" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3>Mode Acak</h3>
+          <p>Soal diacak secara otomatis untuk menguji kelancaran hafalanmu!</p>
+          <span class="mode-cta">🔀 Mulai Acak</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- QUIZ GAME SCREEN -->
+    <section class="quiz-card" id="quizScreen">
+      <div class="progress-container">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+
+      <div class="q-meta">
+        <span class="q-tag" id="qTypeTag">Tebak Lanjutan Ayat</span>
+        <span class="q-surah-hint" id="qSurahTag">Surah Al-Mulk</span>
+      </div>
+
+      <div class="question-prompt-box">
+        <div class="q-instruction" id="qInstruction">Pilih lanjutan ayat yang tepat:</div>
+        <div class="q-arabic" id="qArabicText">تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ ﴿١﴾ ...</div>
+      </div>
+
+      <div class="options-grid" id="optionsGrid"></div>
+
+      <div class="feedback-bar" id="feedbackBar">
+        <span id="feedbackText">MasyaAllah, jawabanmu benar!</span>
+        <button type="button" class="btn btn-blue" id="nextBtn">Soal Berikutnya ➡️</button>
+      </div>
+    </section>
+
+    <!-- FINAL RESULT SCREEN -->
+    <section class="result-card" id="resultScreen">
+      <svg width="80" height="80" viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="44" fill="#fef3c7" stroke="#f59e0b" stroke-width="4"/>
+        <polygon points="50,16 60,37 83,40 66,56 70,79 50,68 30,79 34,56 17,40 40,37" fill="#ffd166" stroke="#d97706" stroke-width="3"/>
+      </svg>
+      <h2 id="resultTitle">Barakallahu Fiikum! 🎉</h2>
+      <p id="resultSubtitle">Kamu telah menyelesaikan 20 soal muraja'ah Juz 29!</p>
+
+      <div class="score-circle">
+        <span id="finalScoreNum">100</span>
+        <small id="finalCorrectCount">20 / 20 Benar</small>
+      </div>
+
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:18px;">
+        <button type="button" class="btn btn-green" id="btnRestartSame">🔄 Main Lagi</button>
+        <button type="button" class="btn btn-blue" id="btnBackMenuEnd">🏠 Ganti Mode</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    TPA IMAM SYAFI'I BUNYU
+  </footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // 20 Soal Terverifikasi Level 3: Juz 29 (Surah Al-Mulk 67 sampai Surah Al-Mursalat 77)
+    const murajaahQuestions = [
+      {
+        type: "Tebak Lanjutan Ayat",
+        surahHint: "Surah Al-Mulk (67)",
+        instruction: "Lanjutkan ayat pertama Surah Al-Mulk berikut:",
+        prompt: "تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ ﴿١﴾ ...",
+        isArabicOpt: true,
+        options: [
+          "وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+          "الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ",
+          "وَهُوَ الْعَزِيزُ الْغَفُورُ",
+          "الَّذِي خَلَقَ سَبْعَ سَمَاوَاتٍ طِبَاقًا"
+        ],
+        answer: 0
+      },
+      {
+        type: "Tebak Lanjutan Kata",
+        surahHint: "Surah Al-Mulk (67)",
+        instruction: "Lengkapi kata yang hilang pada ayat berikut:",
+        prompt: "الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ ....... ﴿٢﴾",
+        isArabicOpt: true,
+        options: [
+          "قَوْلًا",
+          "عَمَلًا",
+          "عِلْمًا",
+          "صَبْرًا"
+        ],
+        answer: 1
+      },
+      {
+        type: "Tebak Nama Surah",
+        surahHint: "Tebak Surah",
+        instruction: "Ayat berikut adalah pembuka dari surah apa?",
+        prompt: "ن ۚ وَالْقَلَمِ وَمَا يَسْطُرُونَ ﴿١﴾",
+        isArabicOpt: false,
+        options: [
+          "Surah Al-Haqqah",
+          "Surah Al-Ma'arij",
+          "Surah Al-Qalam",
+          "Surah Nuh"
+        ],
+        answer: 2
+      },
+      {
+        type: "Tebak Lanjutan Ayat",
+        surahHint: "Surah Al-Qalam (68)",
+        instruction: "Pilih lanjutan ayat setelah ayat ini:",
+        prompt: "وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍ ﴿٤﴾ ...",
+        isArabicOpt: true,
+        options: [
+          "مَا أَنتَ بِنِعْمَةِ رَبِّكَ بِمَجْنُونٍ",
+          "وَإِنَّ لَكَ لَأَجْرًا غَيْرَ مَمْنُونٍ",
+          "بِأَيِّيكُمُ الْمَفْتُونُ",
+          "فَسَتُبْصِرُ وَيُبْصِرُونَ"
+        ],
+        answer: 3
+      },
+      {
+        type: "Tebak Lanjutan Ayat",
+        surahHint: "Surah Al-Haqqah (69)",
+        instruction: "Lanjutkan ayat pertama Surah Al-Haqqah berikut:",
+        prompt: "الْحَاقَّةُ ﴿١﴾ ...",
+        isArabicOpt: true,
+        options: [
+          "مَا الْحَاقَّةُ",
+          "وَمَا أَدْرَاكَ مَا الْحَاقَّةُ",
+          "كَذَّبَتْ ثَمُودُ وَعَادٌ بِالْقَارِعَةِ",
+          "فَأَمَّا ثَمُودُ فَأُهْلِكُوا بِالطَّاغِيَةِ"
+        ],
+        answer: 0
+      },
+      {
+        type: "Tebak Lanjutan Kata",
+        surahHint: "Surah Al-Ma'arij (70)",
+        instruction: "Lengkapi kata pada ayat pertama Surah Al-Ma'arij:",
+        prompt: "سَأَلَ سَائِلٌ بِعَذَابٍ ....... ﴿١﴾",
+        isArabicOpt: true,
+        options: [
+          "أَلِيمٍ",
+          "وَاقِعٍ",
+          "شَدِيدٍ",
+          "عَظِيمٍ"
+        ],
+        answer: 1
+      },
+      {
+        type: "Tebak Nama Surah",
+        surahHint: "Tebak Surah",
+        instruction: "Ayat berikut merupakan bagian dari surah apa?",
+        prompt: "فَقُلْتُ اسْتَغْفِرُوا رَبَّكُمْ إِنَّهُ كَانَ غَفَّارًا ﴿١٠﴾",
+        isArabicOpt: false,
+        options: [
+          "Surah Al-Jinn",
+          "Surah Al-Muzzammil",
+          "Surah Nuh",
+          "Surah Al-Insan"
+        ],
+        answer: 2
+      },
+      {
+        type: "Tebak Lanjutan Ayat",
+        surahHint: "Surah Al-Jinn (72)",
+        instruction: "Pilih lanjutan ayat setelah ayat pertama Surah Al-Jinn:",
+        prompt: "قُلْ أُوحِيَ إِلَيَّ أَنَّهُ اسْتَمَعَ نَفَرٌ مِّنَ الْجِنِّ ﴿١﴾ ...",
+        isArabicOpt: true,
+        options: [
+          "يَهْدِي إِلَى الرُّشْدِ فَآمَنَّا بِهِ",
+          "وَلَن نُّشْرِكَ بِرَبِّنَا أَحَدًا",
+          "وَأَنَّهُ تَعَالَىٰ جَدُّ رَبِّنَا",
+          "فَقَالُوا إِنَّا سَمِعْنَا قُرْآنًا عَجَبًا"
+        ],
+        answer: 3
+      },
+      {
+        type: "Tebak Lanjutan Ayat",
+        surahHint: "Surah Al-Muzzammil (73)",
+        instruction: "Lanjutkan ayat pertama Surah Al-Muzzammil berikut:",
+        prompt: "يَا أَيُّهَا الْمُزَّمِّلُ ﴿١﴾ ...",
+        isArabicOpt: true,
+        options: [
+          "قُمِ اللَّيْلَ إِلَّا قَلِيلًا",
+          "نِّصْفَهُ أَوِ انقُصْ مِنْهُ قَلِيلًا",
+          "أَوْ زِدْ عَلَيْهِ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا",
+          "إِنَّا سَنُلْقِي عَلَيْكَ قَوْلًا ثَقِيلًا"
+        ],
+        answer: 0
+      },
+      {
+        type: "Tebak Lanjutan Kata",
+        surahHint: "Surah Al-Muzzammil (73)",
+        instruction: "Kata apakah yang melengkapi perintah membaca Al-Qur'an ini?",
+        prompt: "وَرَتِّلِ الْقُرْآنَ ....... ﴿٤﴾",
+        isArabicOpt: true,
+        options: [
+          "جَمِيلًا",
+          "تَرْتِيلًا",
+          "قَلِيلًا",
+          "ثَقِيلًا"
+        ],
+        answer: 1
+      },
+      {
+        type: "Tebak Nama Surah",
+        surahHint: "Tebak Surah",
+        instruction: "Ayat berikut adalah pembuka dari surah apa?",
+        prompt: "يَا أَيُّهَا الْمُدَّثِّرُ ﴿١﴾ قُمْ فَأَنذِرْ ﴿٢﴾",
+        isArabicOpt: false,
+        options: [
+          "Surah Al-Muzzammil",
+          "Surah Al-Qiyamah",
+          "Surah Al-Muddatstsir",
+          "Surah Al-Mursalat"
+        ],
+        answer: 2
+      },
+      {
+        type: "Tebak Lanjutan Ayat",
+        surahHint: "Surah Al-Muddatstsir (74)",
+        instruction: "Pilih lanjutan ayat setelah ayat kedua Surah Al-Muddatstsir:",
+        prompt: "قُمْ فَأَنذِرْ ﴿٢﴾ ...",
+        isArabicOpt: true,
+        options: [
+          "وَثِيَابَكَ فَطَهِّرْ",
+          "وَالرُّجْزَ فَاهْجُرْ",
+          "وَلِرَبِّكَ فَاصْبِرْ",
+          "وَرَبَّكَ فَكَبِّرْ"
+        ],
+        answer: 3
+      },
+      {
+        type: "Tebak Lanjutan Ayat",
+        surahHint: "Surah Al-Qiyamah (75)",
+        instruction: "Lanjutkan ayat pertama Surah Al-Qiyamah berikut:",
+        prompt: "لَا أُقْسِمُ بِيَوْمِ الْقِيَامَةِ ﴿١﴾ ...",
+        isArabicOpt: true,
+        options: [
+          "وَلَا أُقْسِمُ بِالنَّفْسِ اللَّوَّامَةِ",
+          "أَيَحْسَبُ الْإِنسَانُ أَلَّن نَّجْمَعَ عِظَامَهُ",
+          "بَلَىٰ قَادِرِينَ عَلَىٰ أَن نُّسَوِّيَ بَنَانَهُ",
+          "يَسْأَلُ أَيَّانَ يَوْمُ الْقِيَامَةِ"
+        ],
+        answer: 0
+      },
+      {
+        type: "Tebak Lanjutan Kata",
+        surahHint: "Surah Al-Qiyamah (75)",
+        instruction: "Lengkapi kata yang hilang pada ayat berikut:",
+        prompt: "لَا تُحَرِّكْ بِهِ لِسَانَكَ لِتَعْجَلَ ....... ﴿١٦﴾",
+        isArabicOpt: true,
+        options: [
+          "لَهُ",
+          "بِهِ",
+          "فِيهِ",
+          "عَلَيْهِ"
+        ],
+        answer: 1
+      },
+      {
+        type: "Tebak Nama Surah",
+        surahHint: "Tebak Surah",
+        instruction: "Ayat berikut merupakan pembuka dari surah apa?",
+        prompt: "هَلْ أَتَىٰ عَلَى الْإِنسَانِ حِينٌ مِّنَ الدَّهْرِ لَمْ يَكُن شَيْئًا مَّذْكُورًا ﴿١﴾",
+        isArabicOpt: false,
+        options: [
+          "Surah Al-Qiyamah",
+          "Surah Al-Mursalat",
+          "Surah Al-Insan",
+          "Surah Al-Mulk"
+        ],
+        answer: 2
+      },
+      {
+        type: "Tebak Lanjutan Ayat",
+        surahHint: "Surah Al-Insan (76)",
+        instruction: "Pilih lanjutan ayat setelah ayat ini:",
+        prompt: "إِنَّا هَدَيْنَاهُ السَّبِيلَ ﴿٣﴾ ...",
+        isArabicOpt: true,
+        options: [
+          "إِنَّا خَلَقْنَا الْإِنسَانَ مِن نُّطْفَةٍ أَمْشَاجٍ",
+          "فَجَعَلْنَاهُ سَمِيعًا بَصِيرًا",
+          "إِنَّا أَعْتَدْنَا لِلْكَافِرِينَ سَلَاسِلَ",
+          "إِمَّا شَاكِرًا وَإِمَّا كَفُورًا"
+        ],
+        answer: 3
+      },
+      {
+        type: "Tebak Lanjutan Kata",
+        surahHint: "Surah Al-Insan (76)",
+        instruction: "Lengkapi ucapan orang-orang berbuat baik dalam ayat ini:",
+        prompt: "إِنَّمَا نُطْعِمُكُمْ لِوَجْهِ ....... ﴿٩﴾",
+        isArabicOpt: true,
+        options: [
+          "اللَّهِ",
+          "رَبِّنَا",
+          "الْكَرِيمِ",
+          "الرَّحْمَٰنِ"
+        ],
+        answer: 0
+      },
+      {
+        type: "Tebak Lanjutan Ayat",
+        surahHint: "Surah Al-Mursalat (77)",
+        instruction: "Lanjutkan ayat pertama Surah Al-Mursalat berikut:",
+        prompt: "وَالْمُرْسَلَاتِ عُرْفًا ﴿١﴾ ...",
+        isArabicOpt: true,
+        options: [
+          "وَالنَّاشِرَاتِ نَشْرًا",
+          "فَالْعَاصِفَاتِ عَصْفًا",
+          "فَالْفَارِقَاتِ فَرْقًا",
+          "فَالْمُلْقِيَاتِ ذِكْرًا"
+        ],
+        answer: 1
+      },
+      {
+        type: "Tebak Lanjutan Kata",
+        surahHint: "Surah Al-Mursalat (77)",
+        instruction: "Lengkapi ayat yang sering diulang dalam Surah Al-Mursalat:",
+        prompt: "وَيْلٌ يَوْمَئِذٍ ....... ﴿١٥﴾",
+        isArabicOpt: true,
+        options: [
+          "لِّلْكَافِرِينَ",
+          "لِّلظَّالِمِينَ",
+          "لِّلْمُكَذِّبِينَ",
+          "لِّلْمُجْرِمِينَ"
+        ],
+        answer: 2
+      },
+      {
+        type: "Tebak Lanjutan Ayat",
+        surahHint: "Surah Al-Mursalat (77)",
+        instruction: "Pilih lanjutan ayat penutup Surah Al-Mursalat dan Juz 29:",
+        prompt: "فَبِأَيِّ حَدِيثٍ بَعْدَهُ ﴿٥٠﴾ ...",
+        isArabicOpt: true,
+        options: [
+          "يَتَسَاءَلُونَ",
+          "يَعْلَمُونَ",
+          "يُكَذِّبُونَ",
+          "يُؤْمِنُونَ"
+        ],
+        answer: 3
+      }
+    ];
+
+    let activeQuestions = [];
+    let currentIdx = 0;
+    let score = 0;
+    let correctCount = 0;
+    let currentMode = 'sequential';
+    let answered = false;
+    let soundOn = true;
+    let audioCtx = null;
+
+    // Safe lazy initialization of Web Audio API inside try-catch
+    function playTone(freq, type, dur, delay) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const d = delay || 0;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + d);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime + d);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + d + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + d);
+        osc.stop(audioCtx.currentTime + d + dur);
+      } catch (e) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    function soundCorrect() {
+      playTone(523.25, 'triangle', 0.14, 0);
+      playTone(659.25, 'triangle', 0.14, 0.09);
+      playTone(783.99, 'triangle', 0.24, 0.18);
+    }
+
+    function soundWrong() {
+      playTone(230, 'sawtooth', 0.16, 0);
+      playTone(190, 'sawtooth', 0.22, 0.12);
+    }
+
+    function soundFinish() {
+      playTone(523.25, 'sine', 0.14, 0);
+      playTone(659.25, 'sine', 0.14, 0.12);
+      playTone(783.99, 'sine', 0.14, 0.24);
+      playTone(1046.5, 'sine', 0.36, 0.36);
+    }
+
+    function shuffle(array) {
+      const arr = array.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = temp;
+      }
+      return arr;
+    }
+
+    function startGame(mode) {
+      currentMode = mode;
+      activeQuestions = mode === 'random' ? shuffle(murajaahQuestions) : murajaahQuestions.slice();
+      currentIdx = 0;
+      score = 0;
+      correctCount = 0;
+
+      document.getElementById('startScreen').style.display = 'none';
+      document.getElementById('resultScreen').style.display = 'none';
+      document.getElementById('quizScreen').style.display = 'block';
+      document.getElementById('menuBtn').style.display = 'inline-flex';
+
+      playTone(523.25, 'sine', 0.1, 0);
+      updateStats();
+      renderQuestion();
+    }
+
+    function backToMenu() {
+      document.getElementById('quizScreen').style.display = 'none';
+      document.getElementById('resultScreen').style.display = 'none';
+      document.getElementById('menuBtn').style.display = 'none';
+      document.getElementById('startScreen').style.display = 'block';
+      document.getElementById('progressBadge').textContent = '📋 Soal: 0 / 20';
+    }
+
+    function updateStats() {
+      document.getElementById('progressBadge').textContent = '📋 Soal: ' + (currentIdx + 1) + ' / ' + activeQuestions.length;
+      document.getElementById('scoreText').textContent = score;
+      const pct = ((currentIdx + 1) / activeQuestions.length) * 100;
+      document.getElementById('progressBar').style.width = pct + '%';
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const q = activeQuestions[currentIdx];
+
+      document.getElementById('qTypeTag').textContent = q.type;
+      document.getElementById('qSurahTag').textContent = q.surahHint;
+      document.getElementById('qInstruction').textContent = q.instruction;
+      document.getElementById('qArabicText').textContent = q.prompt;
+
+      const feedbackBar = document.getElementById('feedbackBar');
+      feedbackBar.style.display = 'none';
+
+      const grid = document.getElementById('optionsGrid');
+      grid.innerHTML = '';
+
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach(function (optText, idx) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'option-letter';
+        letterSpan.textContent = letters[idx];
+
+        const textSpan = document.createElement('span');
+        textSpan.className = 'option-text ' + (q.isArabicOpt ? 'ar-opt' : 'id-opt');
+        textSpan.textContent = optText;
+
+        btn.appendChild(letterSpan);
+        btn.appendChild(textSpan);
+
+        btn.addEventListener('click', function () {
+          selectOption(idx, btn);
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectOption(selectedIndex, btnEl) {
+      if (answered) return;
+      answered = true;
+
+      const q = activeQuestions[currentIdx];
+      const allBtns = document.querySelectorAll('#optionsGrid .option-btn');
+      allBtns.forEach(function (b) {
+        b.disabled = true;
+      });
+
+      const feedbackBar = document.getElementById('feedbackBar');
+      const feedbackText = document.getElementById('feedbackText');
+      const nextBtn = document.getElementById('nextBtn');
+
+      if (selectedIndex === q.answer) {
+        soundCorrect();
+        btnEl.classList.add('correct');
+        score += 5;
+        correctCount++;
+        document.getElementById('scoreText').textContent = score;
+
+        feedbackBar.className = 'feedback-bar success';
+        feedbackText.textContent = '🎉 MasyaAllah, Mumtaz! Jawabanmu tepat!';
+      } else {
+        soundWrong();
+        btnEl.classList.add('wrong');
+        allBtns[q.answer].classList.add('correct');
+
+        feedbackBar.className = 'feedback-bar error';
+        feedbackText.textContent = '💡 Belum tepat, perhatikan jawaban hijau yang benar ya!';
+      }
+
+      nextBtn.textContent = currentIdx === activeQuestions.length - 1 ? 'Lihat Hasil 🏆' : 'Soal Berikutnya ➡️';
+      feedbackBar.style.display = 'flex';
+    }
+
+    function nextQuestion() {
+      if (currentIdx < activeQuestions.length - 1) {
+        currentIdx++;
+        updateStats();
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      soundFinish();
+      document.getElementById('quizScreen').style.display = 'none';
+      document.getElementById('resultScreen').style.display = 'block';
+      document.getElementById('progressBadge').textContent = '📋 Selesai: 20 / 20';
+
+      document.getElementById('finalScoreNum').textContent = score;
+      document.getElementById('finalCorrectCount').textContent = correctCount + ' / 20 Benar';
+
+      const titleEl = document.getElementById('resultTitle');
+      if (score === 100) {
+        titleEl.textContent = 'Sempurna! Mumtaz Jiddan! 🌟';
+      } else if (score >= 75) {
+        titleEl.textContent = 'Hebat Sekali! Barakallahu Fiikum! 🎉';
+      } else {
+        titleEl.textContent = "Tetap Semangat Muraja'ah ya! 💪";
+      }
+    }
+
+    // Attach all event listeners safely
+    document.getElementById('btnStartSeq').addEventListener('click', function () {
+      startGame('sequential');
+    });
+
+    document.getElementById('btnStartRand').addEventListener('click', function () {
+      startGame('random');
+    });
+
+    document.getElementById('soundBtn').addEventListener('click', function () {
+      soundOn = !soundOn;
+      this.textContent = soundOn ? '🔊 Suara: ON' : '🔇 Suara: OFF';
+    });
+
+    document.getElementById('menuBtn').addEventListener('click', backToMenu);
+    document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+    document.getElementById('btnRestartSame').addEventListener('click', function () {
+      startGame(currentMode);
+    });
+    document.getElementById('btnBackMenuEnd').addEventListener('click', backToMenu);
+  });
+</script>
+</body>
+</html>
